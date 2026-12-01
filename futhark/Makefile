@@ -10,6 +10,9 @@ LDFLAGS=-lm -lpthread
 else ifeq ($(FUTHARK_BACKEND),cuda)
 CFLAGS=-O3 -std=c99 -lm
 LDFLAGS=-lcuda -lnvrtc
+else ifeq ($(FUTHARK_BACKEND),hip)
+CFLAGS=-O3 -std=c99 -lm
+LDFLAGS=-lhiprtc -lamdhip64
 else
 CFLAGS=-O3 -std=c99 -lm
 LDFLAGS=-lm
