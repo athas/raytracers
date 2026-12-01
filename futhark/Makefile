@@ -5,7 +5,7 @@ ifeq ($(FUTHARK_BACKEND),opencl)
 CFLAGS=-O3 -std=c99
 LDFLAGS=-lm -lOpenCL
 else ifeq ($(FUTHARK_BACKEND),multicore)
-CFLAGS=-O3 -std=c99
+CFLAGS=-O3 -std=c99 -march=native
 LDFLAGS=-lm -lpthread
 else ifeq ($(FUTHARK_BACKEND),cuda)
 CFLAGS=-O3 -std=c99 -lm
