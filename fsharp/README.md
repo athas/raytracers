@@ -8,4 +8,4 @@ Just `dotnet run -c release`. The following options can be specified:
 * `-s <rgbbox|irreg>`
 * `-r number of warmup runs`
 
-Requires the [.NET Core 3.1 SDK](https://dotnet.microsoft.com/download).
+Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download).

@@ -26,7 +26,7 @@ cabal update
 Then you can build both by running
 
 ```
-cabal build --enable-benchmarks
+cabal build
 ```
 
 For running the programs, use `cabal run`.  For example, to generate
@@ -46,7 +46,7 @@ You can also specify only a subset of benchmarks to run; for example
 to run only the BVH calculation benchmarks:
 
 ```
-cabal run -v0 bench-ray bvh --
+cabal run -v0 bench-ray -- bvh
 ```
 
 ## Running with multiple threads

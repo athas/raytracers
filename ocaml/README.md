@@ -1,17 +1,12 @@
-# Multicore OCaml implementation 
+# OCaml implementation
 
-Multicore OCaml is still in development while this code is being written, so bad performance should 
-be taken lightly.
+Uses OCaml 5 with [domainslib](https://github.com/ocaml-multicore/domainslib) (0.5 or later).
 
 ## Requisites
 
-Install Opam and make the development Multicore OCaml `switch`:
-
-* Opam is the package manager of OCaml: https://opam.ocaml.org/doc/Install.html
-  * Multicore OCaml can be gotten in its development state using Opam: https://github.com/ocaml-multicore/multicore-opam
-
-Also:
-```opam install ocamlbuild domainslib```
+```
+opam install ocamlbuild ocamlfind domainslib
+```
 
 ## Running
 

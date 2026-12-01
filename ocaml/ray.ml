@@ -485,19 +485,21 @@ let () =
   (*Note: Unix module was not implemented in Multicore OCaml,
     .. and Sys.time times all threads time accumulated?*)
 
-  let pool = Task.setup_pool (num_domains - 1) in
+  let pool = Task.setup_pool ~num_domains:(num_domains - 1) () in
   log "BVH construction";
   let t = seconds() in
-  let (objs, cam) = from_scene ~pool width height scene in
+  let (objs, cam) =
+    Task.run pool (fun () -> from_scene ~pool width height scene) in
   let t' = seconds() in
   log @@ sp "Scene BVH construction in %fs.\n" (t' -. t);
 
   log "rendering";
   let t = seconds() in
   let result =
-    render
-      ~pool ~chunk_size:chunk_size_render
-      ~objs ~width ~height ~cam
+    Task.run pool (fun () ->
+        render
+          ~pool ~chunk_size:chunk_size_render
+          ~objs ~width ~height ~cam)
   in
   let t' = seconds() in
   log @@ sp "Rendering in %fs.\n" (t' -. t);

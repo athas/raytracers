@@ -1,0 +1,49 @@
+{
+  "nodes": {
+    "futhark": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794827972,
+        "narHash": "sha256-S0ljX6pDSeYn/q87KbpvhOCDXUGIDjskVijod78u3pI=",
+        "owner": "diku-dk",
+        "repo": "futhark",
+        "rev": "06a06af5ad0d914ed4c4c1fe864a71901c7ba48e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "diku-dk",
+        "ref": "v0.29.1",
+        "repo": "futhark",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796009367,
+        "narHash": "sha256-gxzydX7Fzv05DYABur5VB/qZtNrj6lEris2qdD2IuaE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "8ffbc60b79e394393670d18a3c9a6b3d72aac6eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "futhark": "futhark",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

@@ -38,6 +38,23 @@ For each scene, two things are benchmarked:
    mostly straightforward data parallelism, but with a potentially
    beefy amount of work for each pixel.
 
+## Building
+
+Each implementation supposedly documents its dependencies in its README. Since
+this is a polyglot benchmark suite, installing all the dependencies by hand is
+hard. The `flake.nix` in the repository root provides a pinned
+[Nix](https://nixos.org) development shell per implementation, containing the
+required compilers and build tools (but not language-level dependencies, which
+are fetched by `cabal`, `cargo`, `sbt`, and so on). For example:
+
+```
+$ cd haskell
+$ nix develop ..#haskell
+$ make
+```
+
+The shells are named similarly to the subdirectories.
+
 ## Results
 
 The following measurements are for 1000x1000 renderings.  I used a

@@ -13,3 +13,9 @@ cargo run
 ```
 
 For more information, run `cargo run -- --help`
+
+## Benchmarking
+
+```
+cargo bench
+```
