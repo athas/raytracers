@@ -57,22 +57,20 @@ The shells are named similarly to the subdirectories.
 
 ## Results
 
-The following measurements are for 1000x1000 renderings.  I used a
-Ryzen 1700X (8 cores, 16 threads) CPU and an MI100 GPU.  **Compare
-numbers within the same column.**
+The following measurements are for 1000x1000 renderings. I used a Ryzen 9 9950X
+(16 cores, 32 threads) CPU and an RX 7900 XT GPU. **Compare numbers within the
+same column.**
 
 Language | rgbbox (BVH) | rgbbox (render) | irreg (BVH) | irreg (render)
 -------- | ------------ | --------------- | ----------- | --------------
-[F#](fsharp/)             | 0.5ms |  816ms |  6.1ms |  437ms
-[Futhark (GPU)](futhark/) | 1.1ms |   14ms |  1.4ms |    8ms
-[Futhark (CPU)](futhark/) | 0.2ms |  179ms |  2.8ms |   62ms
-[Haskell](haskell/)       | 0.3ms |  590ms | 12.2ms |  344ms
-[MPL][mpl]                | 0.4ms |  341ms |  9.4ms |  112ms
-[OCaml](ocaml/)           | 1.3ms |  723ms |   15ms |  240ms
-[Rust](rust/)             | 0.1ms |  258ms |  0.8ms |  100ms
-[Scala](scala/)           | 0.2ms |  306ms |  4.2ms |  126ms
-
-[mpl]: https://github.com/MPLLang/mpl/tree/master/examples/src/ray
+[F#](fsharp/)             |   0.3ms |  91ms |   4ms |  39ms
+[Futhark (GPU)](futhark/) |     1ms |   8ms |   1ms |   8ms
+[Futhark (CPU)](futhark/) |  0.17ms |  40ms |   2ms |  13ms
+[Haskell](haskell/)       |   0.2ms | 522ms |   3ms | 280ms
+[MPL](mpl/)               |   0.2ms |  85ms |   7ms |  29ms
+[OCaml](ocaml/)           |   0.9ms | 350ms |   7ms |  97ms
+[Rust](rust/)             |  0.07ms |  67ms | 0.7ms |  25ms
+[Scala](scala/)           |  0.07ms |  90ms | 1.7ms |  46ms
 
 ## Commentary
 

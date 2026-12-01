@@ -21,6 +21,23 @@
         "type": "github"
       }
     },
+    "mpl": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796043165,
+        "narHash": "sha256-rgn2XxHXkerG4D+6N4JIaCWCugbs4U6dDaCj4qgAcls=",
+        "owner": "MPLLang",
+        "repo": "mpl",
+        "rev": "8fc5819248dfadc78eabec06a4f8350ad98ddbf3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MPLLang",
+        "repo": "mpl",
+        "rev": "8fc5819248dfadc78eabec06a4f8350ad98ddbf3",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796009367,
@@ -40,6 +57,7 @@
     "root": {
       "inputs": {
         "futhark": "futhark",
+        "mpl": "mpl",
         "nixpkgs": "nixpkgs"
       }
     }

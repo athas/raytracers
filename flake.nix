@@ -6,9 +6,13 @@
 
     futhark.url = "github:diku-dk/futhark/v0.29.1";
     futhark.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Unreleased, as 0.5.3 does not work with GCC 14 or later.
+    mpl.url = "github:MPLLang/mpl/8fc5819248dfadc78eabec06a4f8350ad98ddbf3";
+    mpl.flake = false;
   };
 
-  outputs = { self, nixpkgs, futhark }:
+  outputs = { self, nixpkgs, futhark, mpl }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems
@@ -44,6 +48,15 @@
         ispc = pkgs.mkShell {
           packages = [ pkgs.ispc ];
           NIX_ENFORCE_NO_NATIVE = "0";
+        };
+
+        mpl = pkgs.mkShell {
+          packages = [
+            (pkgs.callPackage ./nix/mpl.nix {
+              src = mpl;
+              version = "0.5.3-unstable-2026-11-30";
+            })
+          ];
         };
 
         ocaml = pkgs.mkShell {
